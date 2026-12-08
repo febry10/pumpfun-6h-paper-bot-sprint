@@ -58,16 +58,21 @@ inflated — see `strategy.ts` for the full reasoning and the numbers behind it.
 - `main.ts` — entrypoint (the grader runs `node /bot/main.ts`).
 - `strategy.ts` — the strategy, written from scratch for this bounty.
 - `vendor/agentfun-bot.ts` — the kit's SDK shim, vendored byte for byte.
-- `tools/` — the kit's local backtest/sweep tooling (`sim.ts`, `backtest.ts`,
-  `sweep.ts`) to reproduce the numbers above.
 - `.makefun/owner.json` — claim file for the entry wallet.
+
+The local backtest/sweep tooling used for the numbers above is a port of the
+kit's own engine (the kit ships it under `baselines/pilot/*/tools/`); it is
+not part of the graded entry, which is just `main.ts` + `strategy.ts` + the
+vendored SDK shim.
 
 ## Run / backtest
 
 ```sh
-# needs the competition kit unpacked somewhere (it holds the dev dataset)
+# the grader runs the entry directly:
+node main.ts
+# local backtest (needs the competition kit unpacked somewhere; it holds
+# the dev dataset and the engine port under tools/)
 node tools/backtest.ts <kit dir>
-node tools/backtest.ts <kit dir> '{"initialSol":0.2}'   # parameter override
 node tools/sweep.ts <kit dir> '{}' '{"trail":[0.1,0.15,0.2]}' 10
 ```
 
